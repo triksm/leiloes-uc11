@@ -14,7 +14,9 @@ Projeto inicial de um sistema para uma casa de leilões, desenvolvido como ativi
 
 O arquivo [`uc11.sql`](uc11.sql) contém a tabela `produtos` e dados de exemplo. Em uma instalação local de MySQL ou MariaDB, crie o banco `uc11` e importe esse arquivo pelo cliente SQL ou pelo MySQL Workbench.
 
-A classe `src/conectaDAO.java` usa, no projeto original, `localhost`, usuário `root` e senha vazia. Ajuste essa conexão para as credenciais do seu ambiente antes de executar a aplicação. Não publique senhas no repositório.
+A conexão usa, por padrão, `localhost`, o banco `uc11` e o usuário `root`. Defina a senha pela variável de ambiente `LEILOES_DB_PASSWORD` antes de executar a aplicação. Se necessário, ajuste `LEILOES_DB_URL` e `LEILOES_DB_USER`. As propriedades Java `leiloes.db.url`, `leiloes.db.user` e `leiloes.db.password` também são aceitas. Não publique senhas no repositório.
+
+O projeto usa o MySQL Connector/J 8.0.21. Para executar os testes de integração, use um banco isolado chamado `uc11_test`, importe nele `uc11.sql` e informe a URL e as credenciais pelas propriedades Java ou variáveis de ambiente.
 
 ## Estrutura
 
