@@ -64,6 +64,19 @@ public class ProdutosDAOIntegrationTest {
                 }
             }
 
+            boolean encontradoEntreVendidos = false;
+            for (ProdutosDTO item : new ProdutosDAO().listarProdutosVendidos()) {
+                if (!"Vendido".equals(item.getStatus())) {
+                    throw new AssertionError("A consulta de vendas retornou produto disponível.");
+                }
+                if (item.getId() == id) {
+                    encontradoEntreVendidos = true;
+                }
+            }
+            if (!encontradoEntreVendidos) {
+                throw new AssertionError("O produto vendido não apareceu na consulta de vendas.");
+            }
+
             try (PreparedStatement limpeza = conn.prepareStatement("DELETE FROM produtos WHERE id = ?")) {
                 limpeza.setInt(1, id);
                 limpeza.executeUpdate();
