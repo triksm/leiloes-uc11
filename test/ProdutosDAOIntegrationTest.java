@@ -32,12 +32,29 @@ public class ProdutosDAOIntegrationTest {
                 }
                 id = resultado.getInt("id");
             }
+
+            boolean encontradoNaListagem = false;
+            int idAnterior = -1;
+            for (ProdutosDTO item : new ProdutosDAO().listarProdutos()) {
+                if (item.getId() < idAnterior) {
+                    throw new AssertionError("A listagem não está ordenada por ID.");
+                }
+                idAnterior = item.getId();
+                if (item.getId() == id && nome.equals(item.getNome())
+                        && item.getValor() == 123 && "A Venda".equals(item.getStatus())) {
+                    encontradoNaListagem = true;
+                }
+            }
+            if (!encontradoNaListagem) {
+                throw new AssertionError("O produto cadastrado não apareceu na listagem.");
+            }
+
             try (PreparedStatement limpeza = conn.prepareStatement("DELETE FROM produtos WHERE id = ?")) {
                 limpeza.setInt(1, id);
                 limpeza.executeUpdate();
             }
         }
 
-        System.out.println("Cadastro no MySQL: OK");
+        System.out.println("Cadastro e listagem no MySQL: OK");
     }
 }
