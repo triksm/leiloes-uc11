@@ -49,12 +49,40 @@ public class ProdutosDAOIntegrationTest {
                 throw new AssertionError("O produto cadastrado não apareceu na listagem.");
             }
 
+            if (!new ProdutosDAO().venderProduto(id)) {
+                throw new AssertionError("A venda do produto disponível falhou.");
+            }
+            if (new ProdutosDAO().venderProduto(id)) {
+                throw new AssertionError("Um produto vendido foi vendido novamente.");
+            }
+            try (PreparedStatement venda = conn.prepareStatement("SELECT status FROM produtos WHERE id = ?")) {
+                venda.setInt(1, id);
+                try (ResultSet resultado = venda.executeQuery()) {
+                    if (!resultado.next() || !"Vendido".equals(resultado.getString("status"))) {
+                        throw new AssertionError("A venda não atualizou o status no banco.");
+                    }
+                }
+            }
+
+            boolean encontradoEntreVendidos = false;
+            for (ProdutosDTO item : new ProdutosDAO().listarProdutosVendidos()) {
+                if (!"Vendido".equals(item.getStatus())) {
+                    throw new AssertionError("A consulta de vendas retornou produto disponível.");
+                }
+                if (item.getId() == id) {
+                    encontradoEntreVendidos = true;
+                }
+            }
+            if (!encontradoEntreVendidos) {
+                throw new AssertionError("O produto vendido não apareceu na consulta de vendas.");
+            }
+
             try (PreparedStatement limpeza = conn.prepareStatement("DELETE FROM produtos WHERE id = ?")) {
                 limpeza.setInt(1, id);
                 limpeza.executeUpdate();
             }
         }
 
-        System.out.println("Cadastro e listagem no MySQL: OK");
+        System.out.println("Cadastro, listagem e venda no MySQL: OK");
     }
 }
