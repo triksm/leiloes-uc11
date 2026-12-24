@@ -45,6 +45,15 @@ public class ProdutosDAO {
         }
         return produtos;
     }
+
+    public boolean venderProduto(int id) throws SQLException {
+        String sql = "UPDATE produtos SET status = 'Vendido' WHERE id = ? AND status = 'A Venda'";
+        try (Connection conn = new conectaDAO().connectDB();
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            return stmt.executeUpdate() == 1;
+        }
+    }
     
     
     
