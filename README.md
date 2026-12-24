@@ -1,8 +1,8 @@
 # LeiloesTDSat
 
-Sistema para uma casa de leilões, desenvolvido nas atividades da UC11. O projeto contém telas para cadastrar e listar produtos e usa o banco MySQL `uc11`.
+Sistema para uma casa de leilões, desenvolvido nas atividades da UC11. O projeto contém telas para cadastrar, listar e vender produtos e usa o banco MySQL `uc11`.
 
-O cadastro grava novos produtos com status `A Venda` e informa o resultado ao usuário. A consulta lista todos os produtos registrados no banco. A tela inicial do projeto é `cadastroVIEW`.
+O cadastro grava novos produtos com status `A Venda` e informa o resultado ao usuário. A consulta lista todos os produtos registrados no banco. Na tela de listagem, informe o ID de um produto disponível e clique em **Vender** para alterar seu status para `Vendido`. O botão **Consultar Vendas** abre uma tela com somente os produtos vendidos. A tela inicial do projeto é `cadastroVIEW`.
 
 ## Tecnologias
 
@@ -20,7 +20,7 @@ O projeto usa o MySQL Connector/J 8.0.21. Para executar os testes de integraçã
 
 ## Estrutura
 
-- `src/`: código Java e formulários do NetBeans
+- `src/`: código Java, telas Swing e formulários do NetBeans
 - `lib/`: driver JDBC usado pelo projeto
 - `nbproject/`: configuração compartilhável do NetBeans
 - `uc11.sql`: estrutura e dados iniciais do banco
