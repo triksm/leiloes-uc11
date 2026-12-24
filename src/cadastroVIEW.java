@@ -140,17 +140,40 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
+        String nome = cadastroNome.getText().trim();
+        if (nome.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Informe o nome do produto.");
+            return;
+        }
+
+        int valor;
+        try {
+            valor = Integer.parseInt(cadastroValor.getText().trim());
+            if (valor <= 0) {
+                throw new NumberFormatException();
+            }
+        } catch (NumberFormatException erro) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Informe um valor inteiro maior que zero.");
+            return;
+        }
+
         ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
-        String status = "A Venda";
         produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
-        produto.setStatus(status);
-        
-        ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
-        
+        produto.setValor(valor);
+        produto.setStatus("A Venda");
+
+        try {
+            boolean cadastrado = new ProdutosDAO().cadastrarProduto(produto);
+            if (cadastrado) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Produto cadastrado com sucesso.");
+                cadastroNome.setText("");
+                cadastroValor.setText("");
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Não foi possível cadastrar o produto.");
+            }
+        } catch (java.sql.SQLException erro) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Não foi possível cadastrar o produto: " + erro.getMessage());
+        }
     }//GEN-LAST:event_btnCadastrarActionPerformed
 
     private void btnProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutosActionPerformed
